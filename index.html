@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Text to Speech for Chrome</title>
+<meta name="description" content="A Chrome extension that reads web pages aloud with AI voices running on your own computer. No account, no character limit, and page text is never uploaded.">
+<meta property="og:title" content="Free AI Text to Speech for Chrome">
+<meta property="og:description" content="A Chrome extension that reads web pages aloud with AI voices running on your own computer. No account, no character limit, and page text is never uploaded.">
+<meta property="og:image" content="https://aishiqi.github.io/free-ai-tts/img/promo-440x280.png">
+<link rel="canonical" href="https://aishiqi.github.io/free-ai-tts/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-128.png" sizes="128x128">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero"><header class="top"><div class="wrap"><a class="brand" href="./"><img src="img/icon.svg" alt="" width="30" height="30">Free AI Text to Speech</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div></header>
+<main class="band"><div class="wrap split">
+<div><h1>Listen to web pages</h1>
+<p>Free AI Text to Speech finds the main text of a page and reads it aloud with a natural AI voice. The voice runs on your own computer, so what you read stays with you.</p>
+<span class="soon">Coming soon to the Chrome Web Store</span></div>
+<div class="sheet" id="demo"><p class="text"><span class="s"><span class="w" data-t="0.07">Give</span> <span class="w" data-t="0.27">your</span> <span class="w" data-t="0.42">eyes</span> <span class="w" data-t="0.67">a</span> <span class="w" data-t="0.75">rest.</span></span> <span class="s"><span class="w" data-t="1.7">Press</span> <span class="w" data-t="1.97">play,</span> <span class="w" data-t="2.45">and</span> <span class="w" data-t="2.54">the</span> <span class="w" data-t="2.64">page</span> <span class="w" data-t="2.92">starts</span> <span class="w" data-t="3.17">talking.</span></span> <span class="s"><span class="w" data-t="4.16">Each</span> <span class="w" data-t="4.46">word</span> <span class="w" data-t="4.74">lights</span> <span class="w" data-t="4.96">up</span> <span class="w" data-t="5.11">as</span> <span class="w" data-t="5.21">you</span> <span class="w" data-t="5.33">hear</span> <span class="w" data-t="5.56">it,</span> <span class="w" data-t="5.96">so</span> <span class="w" data-t="6.08">you</span> <span class="w" data-t="6.26">never</span> <span class="w" data-t="6.56">lose</span> <span class="w" data-t="6.78">your</span> <span class="w" data-t="6.91">place.</span></span></p>
+<div class="player"><button type="button" id="play" aria-label="Play the sample"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><div class="bar"><i></i></div><span>Kokoro, voice “Heart”</span></div>
+<audio src="sample.mp3" preload="none"></audio></div>
+</div></main></div>
+<section class="band"><div class="wrap">
+<div class="row"><div><h2>Follow along, or look away</h2><p>The sentence and the word being spoken are highlighted, and the page scrolls with the voice. Turn off any of these if you’d rather just listen. Menus, sidebars and related links are skipped.</p></div><img src="img/screenshot-1-reading.png" width="1280" height="800" alt="An article being read aloud, with the current sentence and word highlighted and a small player at the lower right" loading="lazy"></div>
+<div class="row flip"><div><h2>Start from any sentence</h2><p>Select text to hear just that part. If the page is already being read, selecting text jumps there. Speed goes up to 5×.</p></div><img src="img/screenshot-3-selection.png" width="1280" height="800" alt="Selected text with a small play button beside it" loading="lazy"></div>
+<div class="row"><div><h2>Pick and tune a voice</h2><p>Choose a model, a voice and a pace, or blend two Kokoro voices into your own.</p></div><img src="img/screenshot-4-voices.png" width="1280" height="800" alt="The settings page, showing voice, blend, pronunciation and speed" loading="lazy"></div>
+</div></section>
+<section class="band ruled"><div class="wrap"><h2>Four families of voices</h2>
+<table class="stack"><thead><tr><th>Model</th><th>Speaks</th><th>Download</th></tr></thead><tbody><tr><td>Kokoro 82M</td><td data-l="Speaks">English, 28 voices</td><td data-l="Download">92 MB, or 326 MB for the graphics card version</td></tr><tr><td>Supertonic 3</td><td data-l="Speaks">31 languages</td><td data-l="Download">398 MB</td></tr><tr><td>KittenTTS</td><td data-l="Speaks">English, 8 voices</td><td data-l="Download">28 MB or 82 MB</td></tr><tr><td>MMS</td><td data-l="Speaks">Arabic, French, German, Hindi, Portuguese, Romanian, Russian, Spanish, Vietnamese, Yoruba</td><td data-l="Download">38 MB per language</td></tr></tbody></table>
+<p class="note">You choose what to download. Models come from Hugging Face once, then work offline. High speeds need a fast computer, and the graphics card version of Kokoro copes best.</p></div></section>
+<section class="band ruled"><div class="wrap"><h2>Private by design</h2>
+<p class="note">There is no account, no tracking and no server of ours. Page text is turned into speech on your device and is never sent anywhere. The details are in the <a href="privacy.html">privacy policy</a>.</p></div></section>
+<script>{
+const demo = document.getElementById('demo'), audio = demo.querySelector('audio'), button = document.getElementById('play'), bar = demo.querySelector('.bar i');
+const words = [...demo.querySelectorAll('.w')];
+const show = () => {
+  const t = audio.currentTime;
+  const now = audio.ended || !t ? null : words.findLast((w) => +w.dataset.t <= t + .03);
+  for (const w of words) w.classList.toggle('on', w === now);
+  for (const s of demo.querySelectorAll('.s')) s.classList.toggle('on', !!now && s.contains(now));
+  bar.style.width = audio.ended ? 0 : `${(t / (audio.duration || 8)) * 100}%`;
+};
+const tick = () => { show(); if (!audio.paused) requestAnimationFrame(tick); };
+const state = () => { demo.classList.toggle('playing', !audio.paused && !audio.ended); button.setAttribute('aria-label', audio.paused || audio.ended ? 'Play the sample' : 'Pause the sample'); };
+button.onclick = () => (audio.paused ? audio.play() : audio.pause());
+audio.onplay = () => { state(); tick(); };
+audio.onpause = audio.onended = () => { state(); show(); };
+}</script>
+<footer class="foot"><div class="wrap"><span>Free AI Text to Speech, a Chrome extension</span><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="licenses.html">Licenses</a></div></footer>
+</body>
+</html>
